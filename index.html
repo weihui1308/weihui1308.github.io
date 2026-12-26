@@ -61,6 +61,34 @@
               flex-grow: 1; /* 允许内容占用剩余空间 */
             }
 
+            /* 可折叠的旧新闻 */
+            .news-older summary {
+              display: inline-block;
+              cursor: pointer;
+              color: #5183f5;
+              font-size: 0.95em;
+              font-weight: 500;
+              list-style: none;
+            }
+
+            .news-older summary::-webkit-details-marker {
+              display: none;
+            }
+
+            .news-older summary::before {
+              content: "▸";
+              display: inline-block;
+              width: 1.2em;
+            }
+
+            .news-older[open] summary::before {
+              content: "▾";
+            }
+
+            .news-older summary:hover {
+              text-decoration: underline;
+            }
+
             /* 链接和其他小元素的压缩样式 */
             .small-links {
               font-size: 0.9em;
@@ -168,7 +196,12 @@
     <hr>
 
     <h3>News</h3>
+    <!-- 只显示最新 10 条；添加新条目时，把最旧的一条移到下面的 news-older 中 -->
     <ul class="news">
+        <li>
+            <span class="news-date">[Dec.26,2026]</span>
+            <span class="news-content">Our workshop <b>PriVision</b> (<em>Privacy-Preserving Vision: Seeing Without Identifying</em>) is accepted to CVPR 2027.</span>
+        </li>
         <li>
             <span class="news-date">[Oct.08,2026]</span>
             <span class="news-content">Our paper</a> on face de-identification is accepted to NeurIPS 2026. See the <a href="https://cv-ac.github.io/hifd/">project page</a> for more details.</span>
@@ -205,30 +238,35 @@
             <span class="news-date">[Nov.01,2023]</span>
             <span class="news-content">I've been awarded the Second Prize of Academic Innovation of Wuhan University.</span>
         </li>
-        <li>
-            <span class="news-date">[Oct.28,2023]</span>
-            <span class="news-content">We won the first prize of <a href="https://cs.whu.edu.cn/info/1054/35851.htm">the 18th China "Challenge Cup" competition</a>.</span>
-        </li>
-        <li>
-            <span class="news-date">[Oct.13,2023]</span>
-            <span class="news-content">I've been awarded 2023 <b>China National Scholarship</b>, Wuhan University.</span>
-        </li>
-        <li>
-            <span class="news-date">[Sep.19,2023]</span>
-            <span class="news-content">One paper on physical backdoor attack is accepted to ACM MM 2023. The <a href="https://github.com/weihui1308/Moire-Backdoor-Attack">source code</a> is released.</span>
-        </li>
-        <li>
-            <span class="news-date">[Jan.08,2023]</span>
-            <span class="news-content">We won the first prize in the <a href="https://mp.weixin.qq.com/s/0pveGZwGvD5yYbnDk20e6A">"Huawei Cup" Competition</a>.</span>
-        </li>
-        <li>
-            <span class="news-date">[Dec.06,2022]</span>
-            <span class="news-content">One paper on physical adversarial attack is accepted to AAAI 2023. The <a href="https://github.com/weihui1308/HOTCOLDBlock">source code</a> is released.</span>
-        </li>
     </ul>
+    <details class="news-older">
+        <summary>Older news</summary>
+        <ul class="news">
+            <li>
+                <span class="news-date">[Oct.28,2023]</span>
+                <span class="news-content">We won the first prize of <a href="https://cs.whu.edu.cn/info/1054/35851.htm">the 18th China "Challenge Cup" competition</a>.</span>
+            </li>
+            <li>
+                <span class="news-date">[Oct.13,2023]</span>
+                <span class="news-content">I've been awarded 2023 <b>China National Scholarship</b>, Wuhan University.</span>
+            </li>
+            <li>
+                <span class="news-date">[Sep.19,2023]</span>
+                <span class="news-content">One paper on physical backdoor attack is accepted to ACM MM 2023. The <a href="https://github.com/weihui1308/Moire-Backdoor-Attack">source code</a> is released.</span>
+            </li>
+            <li>
+                <span class="news-date">[Jan.08,2023]</span>
+                <span class="news-content">We won the first prize in the <a href="https://mp.weixin.qq.com/s/0pveGZwGvD5yYbnDk20e6A">"Huawei Cup" Competition</a>.</span>
+            </li>
+            <li>
+                <span class="news-date">[Dec.06,2022]</span>
+                <span class="news-content">One paper on physical adversarial attack is accepted to AAAI 2023. The <a href="https://github.com/weihui1308/HOTCOLDBlock">source code</a> is released.</span>
+            </li>
+        </ul>
+    </details>
 
     <div class="maincontent" style="text-align: right; font-style:italic; margin-top: 1.5em; color: #888;">
-        Last Updated: Oct. 08, 2026
+        Last Updated: Dec. 26, 2026
     </div>
 </div>
 

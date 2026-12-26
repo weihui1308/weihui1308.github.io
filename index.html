@@ -61,6 +61,33 @@
               flex-grow: 1; /* 允许内容占用剩余空间 */
             }
 
+            /* 可折叠的旧新闻 */
+            ul.news li.news-hidden {
+              display: none;
+            }
+
+            .news-more {
+              padding: 0;
+              border: none;
+              background: none;
+              cursor: pointer;
+              color: #5183f5;
+              font-family: inherit;
+              font-size: 0.95em;
+              font-weight: 500;
+            }
+
+            .news-more::before {
+              content: "▸";
+              display: inline-block;
+              width: 1.2em;
+              text-align: left;
+            }
+
+            .news-more:hover {
+              text-decoration: underline;
+            }
+
             /* 链接和其他小元素的压缩样式 */
             .small-links {
               font-size: 0.9em;
@@ -118,7 +145,7 @@
             @media (max-width: 480px) {
               .profile-image img {
                 height: 160px;
-                width: 120px;
+                width: 136px;
               }
               
               .styled-link {
@@ -145,7 +172,7 @@
 
     <div class="profile-container">
         <div class="profile-image">
-            <img alt="Hui Wei" src="images/photos/wh.png" height="180" width="135"/>
+            <img alt="Hui Wei" src="images/photos/portrait.jpg" height="180" width="153"/>
         </div>
         <div class="profile-info">
             <h2> Hui Wei (卫慧)</h2>
@@ -168,7 +195,12 @@
     <hr>
 
     <h3>News</h3>
+    <!-- 新条目加在最上面即可；超出最新 10 条的会自动折叠 -->
     <ul class="news">
+        <li>
+            <span class="news-date">[Dec.26,2026]</span>
+            <span class="news-content">Our workshop <b>PriVision</b> (<em>Privacy-Preserving Vision: Seeing Without Identifying</em>) is accepted to CVPR 2027.</span>
+        </li>
         <li>
             <span class="news-date">[Oct.08,2026]</span>
             <span class="news-content">Our paper</a> on face de-identification is accepted to NeurIPS 2026. See the <a href="https://cv-ac.github.io/hifd/">project page</a> for more details.</span>
@@ -226,9 +258,28 @@
             <span class="news-content">One paper on physical adversarial attack is accepted to AAAI 2023. The <a href="https://github.com/weihui1308/HOTCOLDBlock">source code</a> is released.</span>
         </li>
     </ul>
+    <button type="button" class="news-more" hidden>Older news</button>
+    <script>
+        (function () {
+            const MAX_VISIBLE = 10; // 默认显示的新闻条数
+            const older = Array.from(document.querySelectorAll('ul.news > li')).slice(MAX_VISIBLE);
+            const button = document.querySelector('.news-more');
+            if (!older.length) return;
+
+            older.forEach(function (li) { li.classList.add('news-hidden'); });
+            button.hidden = false;
+            button.addEventListener('click', function () {
+                older.forEach(function (li) { li.classList.remove('news-hidden'); });
+                // 按钮移除后，把键盘焦点移到第一条展开的新闻
+                older[0].tabIndex = -1;
+                older[0].focus({ preventScroll: true });
+                button.remove();
+            });
+        })();
+    </script>
 
     <div class="maincontent" style="text-align: right; font-style:italic; margin-top: 1.5em; color: #888;">
-        Last Updated: Oct. 08, 2026
+        Last Updated: Dec. 26, 2026
     </div>
 </div>
 
